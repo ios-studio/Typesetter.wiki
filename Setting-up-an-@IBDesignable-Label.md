@@ -28,7 +28,7 @@ import Typesetter
 
 @IBDesignable class MyLabel: UILabel {
     
-    let typesetter = Typesetter()
+    let typesetter = Typesetter(bundle: NSBundle(forClass: MyLabel.self))
     
     @IBInspectable var textStyle: String = TypesetterTextStyle.Body.rawValue {
         didSet {
