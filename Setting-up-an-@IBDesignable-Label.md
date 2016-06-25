@@ -28,7 +28,7 @@ import Typesetter
 
 @IBDesignable class MyLabel: UILabel {
     
-    let typesetter = Typesetter(bundle: NSBundle(forClass: MyLabel.self))
+    private let typesetter = Typesetter(bundle: NSBundle(forClass: MyLabel.self))
     
     @IBInspectable var textStyle: String = TypesetterTextStyle.Body.rawValue {
         didSet {
@@ -36,7 +36,7 @@ import Typesetter
         }
     }
 
-    @IBInspectable var font: String = MyFont.Regular.rawValue {
+    @IBInspectable var fontName: String = MyFont.Regular.rawValue {
         didSet {
             setupLabel()
         }
@@ -54,7 +54,7 @@ import Typesetter
     
     private func setupLabel() {
         guard let font = MyFont(rawValue: font) else { return }
-        self.font = typesetter.sizedFontFor(fontStyle, font: font)
+        self.font = typesetter.sizedFontFor(textStyle, font: fontName)
     }
 
 }
