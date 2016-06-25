@@ -53,8 +53,8 @@ import Typesetter
     }
     
     private func setupLabel() {
-        guard let font = MyFont(rawValue: font) else { return }
-        self.font = typesetter.sizedFontFor(textStyle, font: fontName)
+        guard let font = MyFont(rawValue: fontName) else { return }
+        self.font = typesetter.sizedFontFor(textStyle, font: font)
     }
 
 }
